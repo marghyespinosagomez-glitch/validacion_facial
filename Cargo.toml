@@ -1,0 +1,24 @@
+[package]
+name = "validacion_facial"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "staticlib"]
+name = "validacion_facial"
+
+[dependencies]
+dlib-face-recognition = { version = "0.3.2", features = ["embed-all"] }
+image = "0.24"
+rusqlite = { version = "0.31.0", features = ["bundled"] }
+# Quitamos rustls aquí porque vamos a usar OpenSSL "vendored"
+reqwest = { version = "0.11", features = ["json"] } 
+uuid = { version = "1.0", features = ["v4", "fast-rng"] }
+anyhow = "1.0"
+libc = "0.2"
+# ESTA ES LA LÍNEA MÁGICA:
+openssl = { version = "0.10", features = ["vendored"] }
+
+[features]
+default = ["build-native"]
+build-native = ["dlib-face-recognition/build-native"]
